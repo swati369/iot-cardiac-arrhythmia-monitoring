@@ -1,0 +1,280 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-10 mx-auto text-center">
+        <h1 class="display-4 text-primary mb-4">
+            <i class="fas fa-heartbeat"></i> Quantum-Protected Cardiac AI Monitor
+        </h1>
+        <p class="lead mb-5">Revolutionary ensemble ML-powered cardiac prediction with quantum-safe encryption for next-generation healthcare security</p>
+        
+        <!-- Project Highlights -->
+        <div class="row g-4 mb-5">
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm quantum-card">
+                    <div class="card-body">
+                        <i class="fas fa-atom fa-3x text-quantum mb-3"></i>
+                        <h5>Quantum-Safe Encryption</h5>
+                        <p>Post-quantum cryptographic algorithms protecting against future quantum computing threats</p>
+                        <small class="text-muted">QKD-ready Implementation</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm ml-card">
+                    <div class="card-body">
+                        <i class="fas fa-network-wired fa-3x text-ensemble mb-3"></i>
+                        <h5>Ensemble ML Engine</h5>
+                        <p>Multiple machine learning models working in concert for superior arrhythmia detection accuracy</p>
+                        <small class="text-muted">KNN + Ensemble Techniques</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm realtime-card">
+                    <div class="card-body">
+                        <i class="fas fa-bolt fa-3x text-warning mb-3"></i>
+                        <h5>Real-Time Analytics</h5>
+                        <p>Continuous ECG monitoring with instant risk assessment and predictive analytics</p>
+                        <small class="text-muted">Live Data Processing</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="card h-100 border-0 shadow-sm alert-card">
+                    <div class="card-body">
+                        <i class="fas fa-bell fa-3x text-danger mb-3"></i>
+                        <h5>Smart Alert System</h5>
+                        <p>Multi-level risk stratification with automated notifications to caregivers and professionals</p>
+                        <small class="text-muted">Telegram Integration</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="mt-4">
+            {% if session.user_id %}
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-tachometer-alt"></i> Go to Dashboard
+                </a>
+                <a href="{{ url_for('prediction') }}" class="btn btn-success btn-lg">
+                    <i class="fas fa-stethoscope"></i> New Prediction
+                </a>
+            {% else %}
+                <a href="{{ url_for('register') }}" class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-user-plus"></i> Get Started
+                </a>
+                <a href="{{ url_for('login') }}" class="btn btn-outline-primary btn-lg">
+                    <i class="fas fa-sign-in-alt"></i> Login
+                </a>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Detailed Objectives Section -->
+<div class="row mt-5">
+    <div class="col-lg-12">
+        <h2 class="text-center mb-5">Advanced Cardiac Monitoring Framework</h2>
+        
+        <!-- Quantum Security Section -->
+        <div class="card shadow-lg mb-4 quantum-bg">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h3><i class="fas fa-shield-alt text-quantum"></i> Quantum-Resistant Data Protection</h3>
+                        <p class="lead">Safeguarding patient data against both classical and future quantum cyber threats</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success"></i> <strong>Post-Quantum Cryptography:</strong> Lattice-based and hash-based encryption algorithms</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>Quantum Key Distribution Ready:</strong> Infrastructure prepared for QKD integration</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>End-to-End Encryption:</strong> Secure data transmission from wearable to cloud</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>Future-Proof Security:</strong> Protection against quantum computing attacks</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <i class="fas fa-lock fa-6x text-quantum"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Ensemble ML Section -->
+        <div class="card shadow-lg mb-4 ml-bg">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center">
+                        <i class="fas fa-brain fa-6x text-ensemble"></i>
+                    </div>
+                    <div class="col-md-8">
+                        <h3><i class="fas fa-network-wired text-ensemble"></i> Ensemble Machine Learning Engine</h3>
+                        <p class="lead">Advanced multi-model approach for superior cardiac abnormality detection</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success"></i> <strong>K-Nearest Neighbors:</strong> Core classification model for pattern recognition</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>Ensemble Techniques:</strong> Combined model predictions for enhanced accuracy</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>15+ Arrhythmia Patterns:</strong> Comprehensive detection of cardiac abnormalities</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>Continuous Learning:</strong> Adaptive model improvement with new patient data</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-Time Monitoring Section -->
+        <div class="card shadow-lg mb-4 realtime-bg">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h3><i class="fas fa-broadcast-tower text-warning"></i> Continuous Health Intelligence</h3>
+                        <p class="lead">Real-time monitoring and instant decision support for cardiac care</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success"></i> <strong>Live ECG Analysis:</strong> Continuous waveform monitoring and pattern detection</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>Vital Parameter Tracking:</strong> Heart rate, temperature, and activity monitoring</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>Instant Risk Assessment:</strong> Real-time calculation of cardiac risk levels</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>Predictive Analytics:</strong> Early warning system for potential cardiac events</li>
+                        </ul>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <i class="fas fa-heartbeat fa-6x text-warning"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Alert & Notification System -->
+        <div class="card shadow-lg mb-4 alert-bg">
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-md-4 text-center">
+                        <i class="fas fa-bell fa-6x text-danger"></i>
+                    </div>
+                    <div class="col-md-8">
+                        <h3><i class="fas fa-comment-medical text-danger"></i> Intelligent Alert Ecosystem</h3>
+                        <p class="lead">Multi-tier notification system ensuring timely medical intervention</p>
+                        <ul class="list-unstyled">
+                            <li><i class="fas fa-check text-success"></i> <strong>Risk-Stratified Alerts:</strong> LOW, MODERATE, HIGH risk classification</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>Multi-Channel Delivery:</strong> Telegram, SMS, and in-app notifications</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>Caregiver Integration:</strong> Automatic alerts to family and healthcare providers</li>
+                            <li><i class="fas fa-check text-success"></i> <strong>Emergency Protocols:</strong> Immediate response activation for critical cases</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Technical Architecture -->
+<div class="row mt-5">
+    <div class="col-lg-12">
+        <div class="card shadow">
+            <div class="card-header bg-dark text-white">
+                <h4 class="mb-0"><i class="fas fa-cogs"></i> System Architecture & Workflow</h4>
+            </div>
+            <div class="card-body">
+                <div class="row text-center">
+                    <div class="col-md-2">
+                        <div class="architecture-step">
+                            <div class="step-icon quantum-step">
+                                <i class="fas fa-watch-fitness"></i>
+                            </div>
+                            <h6>Wearable Device</h6>
+                            <small>ECG & Vital Data Collection</small>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="architecture-step">
+                            <div class="step-icon encryption-step">
+                                <i class="fas fa-lock"></i>
+                            </div>
+                            <h6>Quantum Encryption</h6>
+                            <small>Data Security Layer</small>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="architecture-step">
+                            <div class="step-icon cloud-step">
+                                <i class="fas fa-cloud"></i>
+                            </div>
+                            <h6>Cloud Processing</h6>
+                            <small>Secure Data Transmission</small>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="architecture-step">
+                            <div class="step-icon ml-step">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <h6>Ensemble ML Analysis</h6>
+                            <small>KNN + Multi-Model Processing</small>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="architecture-step">
+                            <div class="step-icon risk-step">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <h6>Risk Assessment</h6>
+                            <small>Real-time Prediction</small>
+                        </div>
+                    </div>
+                    <div class="col-md-2">
+                        <div class="architecture-step">
+                            <div class="step-icon alert-step">
+                                <i class="fas fa-bell"></i>
+                            </div>
+                            <h6>Smart Alerts</h6>
+                            <small>Notification Delivery</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Grid -->
+<div class="row mt-5">
+    <div class="col-lg-12">
+        <h3 class="text-center mb-4">Comprehensive Feature Set</h3>
+        <div class="row">
+            <div class="col-md-6">
+                <div class="feature-item">
+                    <i class="fas fa-database text-primary"></i>
+                    <div>
+                        <h5>Secure Data Storage</h5>
+                        <p>All patient records encrypted with quantum-safe algorithms in local SQLite database</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="feature-item">
+                    <i class="fas fa-user-md text-success"></i>
+                    <div>
+                        <h5>Clinical Dashboard</h5>
+                        <p>Healthcare provider interface with real-time analytics and patient history</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="feature-item">
+                    <i class="fas fa-chart-bar text-info"></i>
+                    <div>
+                        <h5>Advanced Analytics</h5>
+                        <p>Deviation analysis, trend monitoring, and predictive risk scoring</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="feature-item">
+                    <i class="fas fa-sync-alt text-warning"></i>
+                    <div>
+                        <h5>Adaptive Learning</h5>
+                        <p>Continuous model retraining with new ECG data for improved accuracy</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

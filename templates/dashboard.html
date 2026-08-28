@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2><i class="fas fa-tachometer-alt"></i> Patient Dashboard</h2>
+    <a href="{{ url_for('prediction') }}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> New Prediction
+    </a>
+</div>
+
+<div class="row mb-4">
+    <div class="col-md-3">
+        <div class="card text-white bg-primary">
+            <div class="card-body">
+                <h5>Total Records</h5>
+                <h3>{{ records|length }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-success">
+            <div class="card-body">
+                <h5>Normal Results</h5>
+                <h3>{{ records|selectattr("11", "equalto", "Normal")|list|length }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-warning">
+            <div class="card-body">
+                <h5>Moderate Risk</h5>
+                <h3>{{ records|selectattr("12", "equalto", "MODERATE")|list|length }}</h3>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-white bg-danger">
+            <div class="card-body">
+                <h5>High Risk</h5>
+                <h3>{{ records|selectattr("12", "equalto", "HIGH")|list|length }}</h3>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card shadow">
+    <div class="card-header">
+        <h5 class="mb-0"><i class="fas fa-history"></i> Recent Predictions</h5>
+    </div>
+    <div class="card-body">
+        {% if records %}
+            <div class="table-responsive">
+                <table class="table table-striped">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Age</th>
+                            <th>Heart Rate</th>
+                            <th>Temperature</th>
+                            <th>Condition</th>
+                            <th>Risk Level</th>
+                            <th>Deviation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for record in records %}
+                        <tr>
+                            <td>{{ record[16] }}</td>
+                            <td>{{ record[2] }}</td>
+                            <td>{{ record[3] }}</td>
+                            <td>{{ record[8] }}</td>
+                            <td>{{ record[9] }}°C</td>
+                            <td>
+                                <span class="badge 
+                                    {% if record[11] == 'Normal' %}bg-success
+                                    {% elif record[12] == 'HIGH' %}bg-danger
+                                    {% elif record[12] == 'MODERATE' %}bg-warning
+                                    {% else %}bg-info{% endif %}">
+                                    {{ record[11] }}
+                                </span>
+                            </td>
+                            <td>
+                                <span class="badge 
+                                    {% if record[12] == 'LOW' or record[12] == 'NO RISK' %}bg-success
+                                    {% elif record[12] == 'HIGH' %}bg-danger
+                                    {% elif record[12] == 'MODERATE' %}bg-warning
+                                    {% else %}bg-info{% endif %}">
+                                    {{ record[12] }}
+                                </span>
+                            </td>
+                            <td>{{ record[13] }}%</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        {% else %}
+            <div class="text-center py-4">
+                <i class="fas fa-clipboard-list fa-3x text-muted mb-3"></i>
+                <p class="text-muted">No prediction records found.</p>
+                <a href="{{ url_for('prediction') }}" class="btn btn-primary">Make First Prediction</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

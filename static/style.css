@@ -1,0 +1,158 @@
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: #007bff;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+
+.card {
+    transition: transform 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.alert {
+    border-left: 4px solid;
+}
+
+.badge {
+    font-size: 0.8em;
+}
+
+.table th {
+    background-color: #f8f9fa;
+    border-top: none;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    font-size: 1.5em;
+}
+
+.display-4 {
+    font-weight: 300;
+}
+
+.lead {
+    font-size: 1.25rem;
+    font-weight: 300;
+}
+
+/* Quantum and ML Theme Colors */
+:root {
+    --quantum-color: #6f42c1;
+    --ensemble-color: #20c997;
+    --realtime-color: #fd7e14;
+    --alert-color: #dc3545;
+}
+
+.text-quantum { color: var(--quantum-color) !important; }
+.text-ensemble { color: var(--ensemble-color) !important; }
+
+.quantum-card { border-top: 4px solid var(--quantum-color); }
+.ml-card { border-top: 4px solid var(--ensemble-color); }
+.realtime-card { border-top: 4px solid var(--realtime-color); }
+.alert-card { border-top: 4px solid var(--alert-color); }
+
+.quantum-bg { 
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-left: 5px solid var(--quantum-color);
+}
+.ml-bg { 
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-left: 5px solid var(--ensemble-color);
+}
+.realtime-bg { 
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-left: 5px solid var(--realtime-color);
+}
+.alert-bg { 
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    border-left: 5px solid var(--alert-color);
+}
+
+/* Architecture Steps */
+.architecture-step {
+    padding: 15px;
+}
+
+.step-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 10px;
+    font-size: 1.5em;
+    color: white;
+}
+
+.quantum-step { background: var(--quantum-color); }
+.encryption-step { background: #6610f2; }
+.cloud-step { background: #0dcaf0; }
+.ml-step { background: var(--ensemble-color); }
+.risk-step { background: var(--realtime-color); }
+.alert-step { background: var(--alert-color); }
+
+/* Feature Items */
+.feature-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.feature-item i {
+    font-size: 1.5em;
+    margin-right: 15px;
+    margin-top: 5px;
+}
+
+.feature-item h5 {
+    margin-bottom: 5px;
+    color: #495057;
+}
+
+.feature-item p {
+    margin: 0;
+    color: #6c757d;
+    font-size: 0.9em;
+}
+
+/* Enhanced Card Styles */
+.card {
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+}
+
+/* Step Number Enhancement */
+.step-number {
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #007bff, #0056b3);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-weight: bold;
+    font-size: 1.2em;
+    box-shadow: 0 4px 15px rgba(0,123,255,0.3);
+}
